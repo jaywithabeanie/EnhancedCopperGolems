@@ -13,6 +13,7 @@
 		"issues": "https://github.com/JayWithABeanie/EnhancedCopperGolems/issues"
 	},
 	"license": "MIT",
+	"icon": "assets/enhanced_copper_golems/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">  <!-- Same style as the Courier Allays icon: smooth vector shapes in the vanilla copper golem and barrel colours. -->
+  <defs>
+    <linearGradient id="hFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7AE80"/><stop offset="0.25" stop-color="#EE915F"/>
+      <stop offset="0.6" stop-color="#DC7546"/><stop offset="1" stop-color="#C45F38"/>
+    </linearGradient>
+    <linearGradient id="hTop" x1="0" y1="1" x2="0.4" y2="0">
+      <stop offset="0" stop-color="#FBC39C"/><stop offset="1" stop-color="#F2A275"/>
+    </linearGradient>
+    <linearGradient id="hSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C0603A"/><stop offset="0.6" stop-color="#A44C2D"/><stop offset="1" stop-color="#8A3D24"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D86F42"/><stop offset="1" stop-color="#B4552F"/>
+    </linearGradient>
+    <linearGradient id="nose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F09865"/><stop offset="1" stop-color="#C9653C"/>
+    </linearGradient>
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EE915F"/><stop offset="0.5" stop-color="#DC7546"/><stop offset="1" stop-color="#B4552F"/>
+    </linearGradient>
+    <linearGradient id="rod" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F7AE80"/><stop offset="1" stop-color="#C45F38"/>
+    </linearGradient>
+    <linearGradient id="bFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9804C"/><stop offset="0.5" stop-color="#8E6A3C"/><stop offset="1" stop-color="#735330"/>
+    </linearGradient>
+    <linearGradient id="bTop" x1="0" y1="1" x2="0.4" y2="0">
+      <stop offset="0" stop-color="#BE945C"/><stop offset="1" stop-color="#A9804C"/>
+    </linearGradient>
+    <linearGradient id="bSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E5030"/><stop offset="1" stop-color="#553C22"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round" paint-order="stroke">
+    <g stroke="#3B1A0C" stroke-width="6">
+      <!-- lightning rod on top of the head -->
+      <rect x="244" y="44" width="20" height="50" fill="url(#rod)"/>
+      <rect x="232" y="22" width="44" height="34" rx="7" fill="url(#rod)"/>
+
+      <!-- body -->
+      <path d="M318 246 L334 234 L334 352 L318 364 Z" fill="#8A3D24"/>
+      <rect x="194" y="246" width="124" height="118" fill="url(#body)"/>
+
+      <!-- arms reaching down round the barrel -->
+      <path d="M204 262 C186 290 174 318 166 346" fill="none" stroke="#3B1A0C" stroke-width="32"/>
+      <path d="M308 262 C328 288 342 316 352 342" fill="none" stroke="#3B1A0C" stroke-width="32"/>
+      <path d="M204 262 C186 290 174 318 166 346" fill="none" stroke="url(#arm)" stroke-width="22"/>
+      <path d="M308 262 C328 288 342 316 352 342" fill="none" stroke="url(#arm)" stroke-width="22"/>
+
+      <!-- head: wide copper block, top and right side visible -->
+      <path d="M122 110 L158 84 L386 84 L350 110 Z" fill="url(#hTop)"/>
+      <path d="M350 110 L386 84 L386 220 L350 246 Z" fill="url(#hSide)"/>
+      <rect x="122" y="110" width="228" height="136" rx="6" fill="url(#hFront)"/>
+    </g>
+    <!-- a little weathering on the side of the head -->
+    <g fill="#4FA98A" fill-opacity="0.85">
+      <rect x="358" y="150" width="14" height="14" rx="3"/>
+      <rect x="366" y="174" width="10" height="20" rx="3"/>
+      <rect x="356" y="104" width="12" height="10" rx="3"/>
+    </g>
+    <!-- soft rim light along the top edge of the face -->
+    <path d="M128 118 L344 118" stroke="#FFD9BE" stroke-width="6" stroke-opacity="0.6" fill="none"/>
+    <!-- brow, eyes and long nose -->
+    <rect x="148" y="140" width="176" height="14" rx="4" fill="#9C4529"/>
+    <rect x="160" y="160" width="36" height="30" rx="5" fill="#2B3A3A"/>
+    <rect x="276" y="160" width="36" height="30" rx="5" fill="#2B3A3A"/>
+    <rect x="166" y="164" width="12" height="12" rx="3" fill="#9FF3DC"/>
+    <rect x="282" y="164" width="12" height="12" rx="3" fill="#9FF3DC"/>
+    <rect x="218" y="156" width="36" height="104" rx="7" fill="url(#nose)" stroke="#3B1A0C" stroke-width="6"/>
+
+    <!-- barrel: oak cube with iron bands and the lid on top -->
+    <g stroke="#2E1E0E" stroke-width="6">
+      <path d="M160 316 L190 292 L352 292 L322 316 Z" fill="url(#bTop)"/>
+      <path d="M322 316 L352 292 L352 446 L322 470 Z" fill="url(#bSide)"/>
+      <rect x="160" y="316" width="162" height="154" rx="5" fill="url(#bFront)"/>
+    </g>
+    <g fill="none" stroke="#5E4426" stroke-width="4">
+      <path d="M200 324 L200 462"/><path d="M241 324 L241 462"/><path d="M282 324 L282 462"/>
+      <path d="M337 304 L337 456"/>
+    </g>
+    <g fill="#3E2C1A">
+      <rect x="163" y="344" width="156" height="14"/>
+      <rect x="163" y="428" width="156" height="14"/>
+      <path d="M325 343 L349 324 L349 338 L325 357 Z"/>
+      <path d="M325 427 L349 408 L349 422 L325 441 Z"/>
+    </g>
+    <path d="M234 298 L262 298 L250 310 L222 310 Z" fill="#4A341C"/>
+    <path d="M168 324 L314 324" stroke="#D4AD74" stroke-width="5" stroke-opacity="0.6" fill="none"/>
+
+    <!-- hands -->
+    <g stroke="#3B1A0C" stroke-width="6" fill="#DC7546">
+      <rect x="148" y="334" width="34" height="34" rx="7"/>
+      <rect x="336" y="330" width="34" height="34" rx="7"/>
+    </g>
+  </g>
+</svg>

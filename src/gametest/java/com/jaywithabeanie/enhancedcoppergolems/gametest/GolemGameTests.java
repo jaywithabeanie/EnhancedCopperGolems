@@ -1,4 +1,4 @@
-package com.jaywithabeanie.bettercoppergolems.gametest;
+package com.jaywithabeanie.enhancedcoppergolems.gametest;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -66,6 +66,20 @@ public class GolemGameTests {
 		helper.runAfterDelay(300, () -> {
 			assertTrue(helper, destination(helper).isEmpty(), "like vanilla, golems never sort into copper chests");
 			helper.succeed();
+		});
+	}
+
+	@GameTest(maxTicks = 600)
+	public void putsItemsOntoAMatchingStackFirst(GameTestHelper helper) {
+		CopperGolem golem = setup(helper, Blocks.CHEST);
+		Container chest = destination(helper);
+		chest.setItem(0, new ItemStack(Items.DIRT, 1));
+		chest.setItem(2, new ItemStack(Items.REDSTONE, 10));
+		source(helper).setItem(0, new ItemStack(Items.REDSTONE, 10));
+		helper.succeedWhen(() -> {
+			assertTrue(helper, golem.getMainHandItem().isEmpty(), "the golem put everything down");
+			assertEquals(helper, 20, count(chest.getItem(2), Items.REDSTONE), "redstone in the slot that had redstone");
+			assertTrue(helper, chest.getItem(1).isEmpty(), "the empty slot before it stays empty, like shift-clicking");
 		});
 	}
 

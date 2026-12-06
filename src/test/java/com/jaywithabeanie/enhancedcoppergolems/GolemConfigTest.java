@@ -1,4 +1,4 @@
-package com.jaywithabeanie.bettercoppergolems;
+package com.jaywithabeanie.enhancedcoppergolems;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

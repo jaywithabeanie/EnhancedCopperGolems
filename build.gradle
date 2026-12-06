@@ -16,7 +16,7 @@ repositories {
 
 loom {
 	mods {
-		"better_copper_golems" {
+		"enhanced_copper_golems" {
 			sourceSet sourceSets.main
 		}
 	}
@@ -33,7 +33,7 @@ fabricApi {
 	// In-world GameTests live in src/gametest and run with `gradlew runGameTest` (also part of `gradlew build`).
 	configureTests {
 		createSourceSet = true
-		modId = "better_copper_golems_gametest"
+		modId = "enhanced_copper_golems_gametest"
 		enableClientGameTests = false
 		eula = true
 	}

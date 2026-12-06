@@ -1,4 +1,4 @@
-package com.jaywithabeanie.bettercoppergolems;
+package com.jaywithabeanie.enhancedcoppergolems;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +57,40 @@ public final class SlotTaking {
 		ItemStack taken = container.removeItem(slot, Math.min(room, container.getItem(slot).getCount()));
 		held.grow(taken.getCount());
 		return taken.getCount();
+	}
+
+	/**
+	 * Puts a stack into a container the way shift-clicking does: first onto stacks of the same item that have room, in
+	 * slot order, then into empty slots, in slot order. (Vanilla golems use the first empty slot, even when a later slot
+	 * already holds the item.) The stack is shrunk by what was stored.
+	 *
+	 * @return the stack, holding what didn't fit
+	 */
+	public static ItemStack insertLikeShiftClick(Container container, ItemStack stack) {
+		if (stack.isEmpty()) {
+			return stack;
+		}
+		int max = Math.min(container.getMaxStackSize(stack), stack.getMaxStackSize());
+		boolean changed = false;
+		for (int slot = 0; slot < container.getContainerSize() && !stack.isEmpty(); slot++) {
+			ItemStack inSlot = container.getItem(slot);
+			if (!inSlot.isEmpty() && ItemStack.isSameItemSameComponents(inSlot, stack) && inSlot.getCount() < max) {
+				int amount = Math.min(max - inSlot.getCount(), stack.getCount());
+				inSlot.grow(amount);
+				stack.shrink(amount);
+				changed = true;
+			}
+		}
+		for (int slot = 0; slot < container.getContainerSize() && !stack.isEmpty(); slot++) {
+			if (container.getItem(slot).isEmpty() && container.canPlaceItem(slot, stack)) {
+				container.setItem(slot, stack.split(Math.min(max, stack.getCount())));
+				changed = true;
+			}
+		}
+		if (changed) {
+			container.setChanged();
+		}
+		return stack;
 	}
 
 	/**

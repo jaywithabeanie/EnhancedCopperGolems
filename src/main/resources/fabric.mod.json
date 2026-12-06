@@ -1,26 +1,26 @@
 {
 	"schemaVersion": 1,
-	"id": "better_copper_golems",
+	"id": "enhanced_copper_golems",
 	"version": "${version}",
-	"name": "Better Copper Golems",
+	"name": "Enhanced Copper Golems",
 	"description": "Copper golems also sort into barrels and shulker boxes, and grab the same item from several slots at once. Still feels vanilla. Pairs well with Courier Allays.",
 	"authors": [
 		"JayWithABeanie"
 	],
 	"contact": {
-		"homepage": "https://github.com/jaywithabeanie/BetterCopperGolems",
-		"sources": "https://github.com/jaywithabeanie/BetterCopperGolems",
-		"issues": "https://github.com/jaywithabeanie/BetterCopperGolems/issues"
+		"homepage": "https://github.com/JayWithABeanie/EnhancedCopperGolems",
+		"sources": "https://github.com/JayWithABeanie/EnhancedCopperGolems",
+		"issues": "https://github.com/JayWithABeanie/EnhancedCopperGolems/issues"
 	},
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.jaywithabeanie.bettercoppergolems.BetterCopperGolems"
+			"com.jaywithabeanie.enhancedcoppergolems.EnhancedCopperGolems"
 		]
 	},
 	"mixins": [
-		"better_copper_golems.mixins.json"
+		"enhanced_copper_golems.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

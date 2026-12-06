@@ -1,6 +1,6 @@
-package com.jaywithabeanie.bettercoppergolems.mixin;
+package com.jaywithabeanie.enhancedcoppergolems.mixin;
 
-import com.jaywithabeanie.bettercoppergolems.BetterCopperGolems;
+import com.jaywithabeanie.enhancedcoppergolems.EnhancedCopperGolems;
 import java.util.function.Predicate;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers;
@@ -20,13 +20,13 @@ public abstract class CopperGolemAiMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/behavior/TransportItemsBetweenContainers;<init>(FLjava/util/function/Predicate;Ljava/util/function/Predicate;IILjava/util/Map;Ljava/util/function/Consumer;Ljava/util/function/Predicate;)V"),
 		index = 2
 	)
-	private static Predicate<BlockState> betterCopperGolems$destinations(Predicate<BlockState> vanilla) {
-		return state -> state.is(BetterCopperGolems.DESTINATIONS);
+	private static Predicate<BlockState> enhancedCopperGolems$destinations(Predicate<BlockState> vanilla) {
+		return state -> state.is(EnhancedCopperGolems.DESTINATIONS);
 	}
 
 	/** Wait in line for any container someone has open, like vanilla does for chests. */
 	@Inject(method = "shouldQueueForTarget", at = @At("RETURN"), cancellable = true)
-	private static void betterCopperGolems$queueForAnyContainer(
+	private static void enhancedCopperGolems$queueForAnyContainer(
 		CallbackInfoReturnable<Predicate<TransportItemsBetweenContainers.TransportItemTarget>> cir
 	) {
 		cir.setReturnValue(target -> target.blockEntity() instanceof Container container

@@ -1,4 +1,4 @@
-package com.jaywithabeanie.bettercoppergolems;
+package com.jaywithabeanie.enhancedcoppergolems;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup;

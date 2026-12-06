@@ -1,4 +1,4 @@
-package com.jaywithabeanie.bettercoppergolems;
+package com.jaywithabeanie.enhancedcoppergolems;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -72,6 +72,50 @@ class SlotTakingTest extends MinecraftTest {
 		assertFalse(SlotTaking.canTakeMore(container, held, 16));
 		assertEquals(0, SlotTaking.takeMore(container, held, 16));
 		assertEquals(5, held.getCount());
+	}
+
+	@Test
+	void insertingTopsUpAMatchingStackBeforeUsingAnEmptySlot() {
+		SimpleContainer container = new SimpleContainer(4);
+		container.setItem(2, new ItemStack(Items.REDSTONE, 10));
+		ItemStack left = SlotTaking.insertLikeShiftClick(container, new ItemStack(Items.REDSTONE, 10));
+		assertTrue(left.isEmpty());
+		assertEquals(20, container.getItem(2).getCount());
+		assertTrue(container.getItem(0).isEmpty(), "the empty slots before it stay empty");
+		assertTrue(container.getItem(1).isEmpty());
+	}
+
+	@Test
+	void insertingFillsEveryMatchingStackThenTheFirstEmptySlot() {
+		SimpleContainer container = new SimpleContainer(5);
+		container.setItem(1, new ItemStack(Items.STONE, 60));
+		container.setItem(3, new ItemStack(Items.STONE, 60));
+		ItemStack left = SlotTaking.insertLikeShiftClick(container, new ItemStack(Items.STONE, 16));
+		assertTrue(left.isEmpty());
+		assertEquals(64, container.getItem(1).getCount());
+		assertEquals(64, container.getItem(3).getCount());
+		assertEquals(8, container.getItem(0).getCount(), "the rest goes to the first empty slot");
+		assertTrue(container.getItem(2).isEmpty());
+	}
+
+	@Test
+	void insertingIntoAFullContainerReturnsEverything() {
+		SimpleContainer container = new SimpleContainer(2);
+		container.setItem(0, new ItemStack(Items.DIRT, 64));
+		container.setItem(1, new ItemStack(Items.STONE, 64));
+		ItemStack left = SlotTaking.insertLikeShiftClick(container, new ItemStack(Items.REDSTONE, 10));
+		assertEquals(10, left.getCount());
+		assertTrue(left.is(Items.REDSTONE));
+	}
+
+	@Test
+	void insertingRespectsTheItemsStackSize() {
+		SimpleContainer container = new SimpleContainer(3);
+		container.setItem(1, new ItemStack(Items.ENDER_PEARL, 10));
+		ItemStack left = SlotTaking.insertLikeShiftClick(container, new ItemStack(Items.ENDER_PEARL, 16));
+		assertTrue(left.isEmpty());
+		assertEquals(16, container.getItem(1).getCount());
+		assertEquals(10, container.getItem(0).getCount());
 	}
 
 	@Test

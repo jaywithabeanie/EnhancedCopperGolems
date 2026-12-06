@@ -1,4 +1,4 @@
-package com.jaywithabeanie.bettercoppergolems.mixin;
+package com.jaywithabeanie.enhancedcoppergolems.mixin;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -28,6 +28,6 @@ public abstract class ShulkerBoxBlockEntityMixin extends BlockEntity {
 		}
 		BlockPos pos = this.getBlockPos();
 		return List.copyOf(this.level.getEntitiesOfClass(CopperGolem.class, new AABB(pos).inflate(5.0),
-			golem -> pos.equals(((CopperGolemAccessor) golem).betterCopperGolems$getOpenedChestPos())));
+			golem -> pos.equals(((CopperGolemAccessor) golem).enhancedCopperGolems$getOpenedChestPos())));
 	}
 }

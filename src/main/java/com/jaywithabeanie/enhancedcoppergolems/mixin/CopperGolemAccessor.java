@@ -1,4 +1,4 @@
-package com.jaywithabeanie.bettercoppergolems.mixin;
+package com.jaywithabeanie.enhancedcoppergolems.mixin;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.animal.golem.CopperGolem;
@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface CopperGolemAccessor {
 	/** The container the golem has open right now, or null. */
 	@Accessor("openedChestPos")
-	@Nullable BlockPos betterCopperGolems$getOpenedChestPos();
+	@Nullable BlockPos enhancedCopperGolems$getOpenedChestPos();
 }

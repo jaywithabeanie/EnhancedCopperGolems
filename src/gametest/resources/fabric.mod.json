@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "better_copper_golems_gametest",
+	"version": "1.0.0",
+	"name": "Better Copper Golems GameTests",
+	"description": "In-world tests for Better Copper Golems.",
+	"authors": [
+		"JayWithABeanie"
+	],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.jaywithabeanie.bettercoppergolems.gametest.GolemGameTests"
+		]
+	},
+	"depends": {
+		"better_copper_golems": "*",
+		"fabric-gametest-api-v1": "*"
+	}
+}

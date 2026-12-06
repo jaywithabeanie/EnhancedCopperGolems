@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"package": "com.jaywithabeanie.bettercoppergolems.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"CopperGolemAccessor",
+		"CopperGolemAiMixin",
+		"ShulkerBoxBlockEntityMixin",
+		"ShulkerBoxBlockInvoker",
+		"TransportItemsBetweenContainersMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

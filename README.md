@@ -13,5 +13,7 @@ feel like vanilla. No new blocks, items or menus. For Minecraft 26.3 with Fabric
 Goes well with [Courier Allays](https://github.com/JayWithABeanie/CourierAllays): the allay brings leftovers to a copper
 chest, and the golem sorts them. Neither needs the other.
 
+Download it from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/enhanced-copper-golems).
+
 _In beta:_ please report what goes wrong on the [issues page](https://github.com/JayWithABeanie/EnhancedCopperGolems/issues).
 How it works inside: [docs/README.md](docs/README.md).

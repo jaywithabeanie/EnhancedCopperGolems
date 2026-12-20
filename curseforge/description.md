@@ -30,10 +30,12 @@ A data pack can change which containers golems sort into, with the block tag `en
 - [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
 - In multiplayer, the server needs the mod.
 
-## Goes well with
-
-**Courier Allays:** an allay that brings you items from your storage. It can drop leftovers in a copper chest, and the golem sorts them. Neither mod needs the other.
-
 ## Beta
 
 This mod is new, so please report anything that goes wrong on [GitHub](https://github.com/JayWithABeanie/EnhancedCopperGolems/issues). The source code is there too, under the MIT license.
+
+## Other mods by JayWithABeanie
+
+[![Courier Allays](https://raw.githubusercontent.com/JayWithABeanie/CourierAllays/main/curseforge/banner.png)](https://www.curseforge.com/minecraft/mc-mods/courier-allays)
+
+Works well together: the courier drops leftovers in a copper chest, and your golem sorts them.
